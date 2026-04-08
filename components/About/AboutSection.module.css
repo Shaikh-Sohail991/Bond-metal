@@ -1,0 +1,163 @@
+.about {
+  padding: 120px 0;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── Image Side ───────────────────────────────── */
+.imgSide {
+  position: relative;
+}
+
+.imgWrap {
+  width: 100%;
+  height: 520px;
+  border-radius: var(--radius-premium);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-premium);
+}
+
+.mainImg {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.imgWrap:hover .mainImg {
+  transform: scale(1.05);
+}
+
+.imgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right,
+      rgba(212, 175, 55, 0.1),
+      transparent);
+}
+
+.experienceCard {
+  position: absolute;
+  bottom: -20px;
+  right: -25px;
+  background: var(--gold);
+  padding: 18px 24px;
+  border-radius: var(--radius-premium);
+  color: var(--black);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+
+.expNum {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.expText {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Text Side ────────────────────────────────── */
+.textSide {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  font-size: clamp(32px, 4vw, 42px);
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.accent {
+  color: var(--gold);
+}
+
+.body {
+  font-size: 16px;
+  color: var(--white-soft);
+  line-height: 1.8;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.featureIcon {
+  color: var(--gold);
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+
+  .imgSide {
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  .experienceCard {
+    right: -10px;
+    bottom: -15px;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 80px 0;
+  }
+
+  .imgWrap {
+    width: 320px;
+    height: 400px;
+    margin: 0 auto;
+  }
+
+  .experienceCard {
+    padding: 10px 14px;
+    right: -10px;
+    bottom: -15px;
+  }
+
+  .expNum {
+    font-size: 18px;
+  }
+
+  .expText {
+    font-size: 9px;
+  }
+}

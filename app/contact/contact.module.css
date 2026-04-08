@@ -1,0 +1,71 @@
+.quickLinks {
+  background: var(--dark-2);
+  padding: clamp(48px, 6vw, 72px) 0;
+  border-bottom: 1px solid rgba(212,168,67,0.08);
+}
+
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.quickCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--dark-3);
+  text-decoration: none;
+  border-top: 2px solid transparent;
+  transition: background 0.35s, border-top-color 0.35s, transform 0.35s var(--ease-out);
+  cursor: pointer;
+}
+
+.quickCard:hover {
+  background: var(--dark);
+  border-top-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.quickIcon {
+  font-size: 22px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.quickLabel {
+  font-family: var(--font-condensed);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.quickValue {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--white-soft);
+  line-height: 1.5;
+}
+
+.mapSection {
+  background: var(--black);
+  position: relative;
+}
+
+.mapWrap {
+  height: 420px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .quickGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .quickGrid { grid-template-columns: 1fr; }
+  .mapWrap { height: 300px; }
+}

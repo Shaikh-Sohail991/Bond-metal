@@ -1,0 +1,160 @@
+.gallery {
+  background: var(--black);
+  padding: var(--section-pad) 0;
+}
+
+/* ── Filter bar ────────────────────────────── */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+.filterBtn {
+  font-family: var(--font-condensed);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey-light);
+  padding: 9px 20px;
+  border: 1px solid rgba(212,168,67,0.12);
+  cursor: pointer;
+  transition: all 0.3s;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  user-select: none;
+}
+
+.filterBtn:hover {
+  border-color: rgba(212,168,67,0.4);
+  color: var(--white);
+}
+
+.filterBtn.active {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+/* ── Grid ───────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+
+.card {
+  position: relative;
+  background: var(--dark-2);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cardImgWrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.cardImg {
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.8);
+  transition: transform 0.7s var(--ease-out), filter 0.5s;
+}
+
+.card:hover .cardImg {
+  transform: scale(1.08);
+  filter: brightness(0.45) saturate(0.55);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,7,0.9) 0%, transparent 55%);
+  transition: background 0.4s;
+  z-index: 1;
+}
+
+.card:hover .cardOverlay {
+  background: linear-gradient(to top, rgba(5,5,7,0.95) 0%, rgba(5,5,7,0.3) 100%);
+}
+
+.cardCat {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: var(--font-condensed);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 4px 10px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s, transform 0.35s var(--ease-out);
+}
+
+.card:hover .cardCat { opacity: 1; transform: translateY(0); }
+
+.cardBody {
+  padding: clamp(16px, 2.2vw, 24px);
+  background: var(--dark-2);
+  border-top: 1px solid rgba(212,168,67,0.07);
+  transition: background 0.3s;
+}
+
+.card:hover .cardBody { background: var(--dark-3); }
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--grey-light);
+}
+
+.metaIcon { font-size: 11px; }
+
+/* ── CTA ─────────────────────────────────────── */
+.cta {
+  text-align: center;
+  padding-top: clamp(20px, 3vw, 32px);
+  border-top: 1px solid rgba(212,168,67,0.08);
+}
+
+.ctaText {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--silver);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .filters { gap: 6px; }
+}

@@ -1,0 +1,197 @@
+.wrapper {
+  padding-bottom: 100px;
+  background: var(--black);
+}
+
+/* ── Hero Banner ────────────────────────────── */
+.hero {
+  position: relative;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.heroImg {
+  object-fit: cover;
+  transition: transform 10s linear;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.backLink:hover {
+  transform: translateX(-5px);
+  color: white;
+}
+
+.icon {
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 56px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #ccc;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ── Main Content ───────────────────────────── */
+.main {
+  margin-top: -60px;
+  position: relative;
+  z-index: 10;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 40px;
+}
+
+.description {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 60px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.secTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.secDesc {
+  font-size: 18px;
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.check {
+  color: var(--gold);
+}
+
+/* ── Sidebar / Benefits ──────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.benefitCard {
+  background: rgba(212, 175, 55, 0.05);
+  padding: 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.benefitTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.benefitList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #ccc;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.arrow {
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    height: 400px;
+  }
+  .title {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 640px) {
+  .description {
+    padding: 30px;
+  }
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+}
